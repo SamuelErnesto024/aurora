@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Las Auroras Polares</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Palette: Dark Space & Neon Aurora 
+         Background: #0B1120 (Slate 950)
+         Card Bg: #1E293B (Slate 800)
+         Text: #F8FAFC (Slate 50)
+         Accents: #4ADE80 (Green), #A855F7 (Purple), #F472B6 (Pink), #38BDF8 (Sky)
+    -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        space: {
+                            900: '#0B1120',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        aurora: {
+                            green: '#4ADE80',
+                            purple: '#A855F7',
+                            pink: '#F472B6',
+                            blue: '#38BDF8',
+                            red: '#F87171'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B1120;
+            color: #F8FAFC;
+        }
+
+        /* Chart Container Rules */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Glow Effects */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+        }
+        .glow-card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        .glow-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.2), 0 4px 6px -2px rgba(56, 189, 248, 0.1);
+        }
+    </style>
+    <!-- 
+        NARRATIVE PLAN:
+        1. HEADER: Title and Hook.
+        2. INTRO: Definition and Location (Boreal vs Austral).
+        3. SOURCE: The Sun and Plasma Composition (Chart: Donut).
+        4. MECHANISM: Magnetosphere & Lorentz Force (Visual Process Flow).
+        5. PHYSICS: Atomic Excitation (Step-by-step visual).
+        6. SPECTRUM: Colors vs Altitude (Chart: Floating Bar).
+        7. CONCLUSION: Summary.
+        
+        VISUALIZATION CHOICES (NO SVG, NO MERMAID):
+        - Source: Donut Chart (Chart.js) -> Goal: Inform (Composition).
+        - Spectrum: Floating Bar Chart (Chart.js) -> Goal: Compare/Relationships (Altitude vs Gas/Color).
+        - Mechanism: HTML/CSS Grid Diagram -> Goal: Organize (Process Flow).
+    -->
+</head>
+<body class="bg-space-900 text-slate-50 antialiased overflow-x-hidden">
+
+    <!-- Header Section -->
+    <header class="relative w-full py-20 px-4 text-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-aurora-purple/20 to-space-900 z-0 pointer-events-none"></div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-aurora-green via-aurora-blue to-aurora-purple glow-text">
+                AURORAS POLARES
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-300 font-light">
+                La Física de la Luz en la Atmósfera
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-20">
+
+        <!-- Section 1: Definition & Location -->
+        <section>
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-aurora-blue mb-4">¿Qué son las Auroras?</h2>
+                <p class="max-w-3xl mx-auto text-slate-300 leading-relaxed text-lg">
+                    Son fenómenos luminosos de origen electromagnético que ocurren en la termosfera y exosfera. Se manifiestan como cortinas o bandas de luz danzante, resultado de la interacción entre el sol y nuestro escudo magnético.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Card Boreal -->
+                <div class="bg-space-800 rounded-xl p-8 border-t-4 border-aurora-green glow-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-2xl font-bold text-white">Aurora Boreal</h3>
+                        <span class="text-4xl">North</span>
+                    </div>
+                    <p class="text-slate-400 mb-4">Ubicada en el <strong>Hemisferio Norte</strong> (Polo Norte).</p>
+                    <div class="w-full h-2 bg-space-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-aurora-green w-3/4"></div>
+                    </div>
+                </div>
+
+                <!-- Card Austral -->
+                <div class="bg-space-800 rounded-xl p-8 border-t-4 border-aurora-pink glow-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-2xl font-bold text-white">Aurora Austral</h3>
+                        <span class="text-4xl">South</span>
+                    </div>
+                    <p class="text-slate-400 mb-4">Ubicada en el <strong>Hemisferio Sur</strong> (Polo Sur).</p>
+                    <div class="w-full h-2 bg-space-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-aurora-pink w-3/4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Energy Source (Solar Wind) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <div class="bg-space-800 p-6 rounded-xl shadow-lg border border-space-700">
+                    <h3 class="text-xl font-semibold mb-6 text-center text-aurora-blue">Composición del Viento Solar (Plasma)</h3>
+                    <!-- Chart Container -->
+                    <div class="chart-container">
+                        <canvas id="plasmaChart"></canvas>
+                    </div>
+                    <p class="text-sm text-center text-slate-500 mt-4">
+                        *Representación conceptual de las partículas cargadas principales.
+                    </p>
+                </div>
+            </div>
+            <div class="order-1 md:order-2">
+                <h2 class="text-3xl font-bold text-aurora-green mb-6">II. La Fuente de Energía</h2>
+                <p class="text-slate-300 mb-4 leading-relaxed">
+                    Todo comienza en el Sol. La corona solar emite continuamente un flujo de partículas cargadas conocido como <strong>Viento Solar</strong>.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-aurora-green mr-3 text-xl">☀</span>
+                        <p><strong class="text-white">El Viento Solar:</strong> Plasma de alta velocidad y energía cinética.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-aurora-red mr-3 text-xl">⚡</span>
+                        <p><strong class="text-white">CME (Eyección de Masa Coronal):</strong> Eventos explosivos que intensifican el flujo, creando auroras más brillantes y extensas.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 3: Mechanism (Flow Diagram) -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-aurora-purple mb-4">III. El Mecanismo de Canalización</h2>
+                <p class="max-w-2xl mx-auto text-slate-300">
+                    La Tierra está protegida por la <strong>Magnetosfera</strong>. Las partículas no chocan directamente, son guiadas por fuerzas físicas invisibles.
+                </p>
+            </div>
+
+            <!-- CSS Flow Diagram -->
+            <div class="bg-space-800 rounded-2xl p-8 md:p-12 border border-space-700 relative overflow-hidden">
+                <!-- Mathematical Formula Decoration -->
+                <div class="absolute top-4 right-6 text-space-700 font-mono text-xl md:text-3xl font-bold select-none opacity-50">
+                    F = q(v × B)
+                </div>
+
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
+                    
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center w-full md:w-1/4 group">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-yellow-400 to-red-500 flex items-center justify-center text-3xl shadow-lg shadow-yellow-500/20 mb-4 group-hover:scale-110 transition-transform">
+                            ☀
+                        </div>
+                        <h4 class="font-bold text-lg text-white">El Sol</h4>
+                        <p class="text-sm text-center text-slate-400">Emite partículas cargadas</p>
+                    </div>
+
+                    <!-- Connector Arrow -->
+                    <div class="hidden md:block text-slate-600 text-4xl">→</div>
+                    <div class="md:hidden text-slate-600 text-4xl transform rotate-90">→</div>
+
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center w-full md:w-1/4 group">
+                        <div class="w-20 h-20 rounded-full bg-space-900 border-2 border-aurora-blue flex items-center justify-center text-3xl mb-4 relative overflow-hidden shadow-lg shadow-aurora-blue/20">
+                            <div class="absolute inset-0 border border-aurora-blue rounded-full opacity-30 animate-ping"></div>
+                            🛡
+                        </div>
+                        <h4 class="font-bold text-lg text-white">Magnetosfera</h4>
+                        <p class="text-sm text-center text-slate-400">Campo Magnético ($\vec{B}$)</p>
+                    </div>
+
+                    <!-- Connector Arrow -->
+                    <div class="hidden md:block text-slate-600 text-4xl">→</div>
+                    <div class="md:hidden text-slate-600 text-4xl transform rotate-90">→</div>
+
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center w-full md:w-1/4 group">
+                        <div class="w-24 h-24 rounded-xl bg-space-700 flex flex-col items-center justify-center text-center p-2 mb-4 border border-aurora-purple shadow-lg shadow-aurora-purple/20">
+                            <span class="text-aurora-purple font-mono font-bold text-lg">Lorentz</span>
+                            <span class="text-xs text-slate-300 mt-1">Fuerza desvía partículas</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-white">Canalización</h4>
+                        <p class="text-sm text-center text-slate-400">Hacia los Polos</p>
+                    </div>
+
+                    <!-- Connector Arrow -->
+                    <div class="hidden md:block text-slate-600 text-4xl">→</div>
+                    <div class="md:hidden text-slate-600 text-4xl transform rotate-90">→</div>
+
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center w-full md:w-1/4 group">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-t from-aurora-green to-aurora-blue flex items-center justify-center text-3xl shadow-lg shadow-aurora-green/20 mb-4 animate-pulse">
+                            ✨
+                        </div>
+                        <h4 class="font-bold text-lg text-white">Atmósfera</h4>
+                        <p class="text-sm text-center text-slate-400">Choque y Luz</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Physics of Light (Cards) -->
+        <section class="bg-space-800 rounded-3xl p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-white mb-8 border-l-4 border-aurora-pink pl-4">IV. La Emisión de Luz (Cuántica)</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-space-900 p-6 rounded-lg border border-space-700 hover:border-aurora-green transition-colors">
+                    <div class="text-aurora-green font-bold text-xl mb-2">01. Colisión</div>
+                    <p class="text-slate-300 text-sm">Las partículas solares (e-, p+) chocan con gases atmosféricos ($O_2, N_2$).</p>
+                    <div class="mt-4 flex justify-center space-x-2">
+                        <div class="w-4 h-4 rounded-full bg-yellow-400"></div>
+                        <div class="text-white text-xs">💥</div>
+                        <div class="w-6 h-6 rounded-full bg-blue-500 opacity-50"></div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-space-900 p-6 rounded-lg border border-space-700 hover:border-aurora-purple transition-colors">
+                    <div class="text-aurora-purple font-bold text-xl mb-2">02. Excitación</div>
+                    <p class="text-slate-300 text-sm">La energía del choque eleva los electrones del gas a un <strong>estado inestable</strong> (excitado).</p>
+                    <div class="mt-4 flex justify-center">
+                        <div class="relative w-8 h-8 rounded-full border border-slate-500 flex items-center justify-center">
+                            <div class="w-2 h-2 bg-white rounded-full"></div>
+                            <div class="absolute -top-2 right-0 w-2 h-2 bg-aurora-purple rounded-full animate-bounce"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-space-900 p-6 rounded-lg border border-space-700 hover:border-aurora-pink transition-colors">
+                    <div class="text-aurora-pink font-bold text-xl mb-2">03. Emisión</div>
+                    <p class="text-slate-300 text-sm">El electrón regresa a su estado original. La energía sobrante se libera como un <strong>FOTÓN</strong> (Luz).</p>
+                    <div class="mt-4 text-center text-aurora-pink font-mono">
+                        E = hν
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Colors and Altitude (Chart) -->
+        <section>
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-aurora-blue mb-2">V. El Espectro de Altura</h2>
+                <p class="text-slate-400">
+                    El color depende del gas (Oxígeno vs Nitrógeno) y la altitud de la colisión.
+                </p>
+            </div>
+
+            <div class="bg-space-800 p-4 md:p-8 rounded-xl shadow-2xl border border-space-700">
+                <!-- Chart Container -->
+                <div class="chart-container" style="height: 400px; max-height: 500px;">
+                    <canvas id="altitudeChart"></canvas>
+                </div>
+                <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs text-center text-slate-400">
+                    <div><span class="inline-block w-3 h-3 bg-red-500 rounded-full mr-1"></span>Oxígeno Alto (>300km)</div>
+                    <div><span class="inline-block w-3 h-3 bg-green-400 rounded-full mr-1"></span>Oxígeno Medio (100-300km)</div>
+                    <div><span class="inline-block w-3 h-3 bg-purple-400 rounded-full mr-1"></span>Nitrógeno Bajo (&lt;100km)</div>
+                    <div><span class="inline-block w-3 h-3 bg-pink-400 rounded-full mr-1"></span>Mezcla (100-300km)</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-space-900 border-t border-space-800 py-12 text-center text-slate-500 text-sm">
+        <p>Generado con Tecnología Web | Canvas Infographics</p>
+        <p class="mt-2">Datos basados en principios de Física Atmosférica y Electromagnetismo.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // ---------------------------------------------------------
+        // UTILITIES
+        // ---------------------------------------------------------
+        
+        // 16-Char Label Wrapping Logic
+        function processLabel(label) {
+            if (typeof label !== 'string') return label;
+            if (label.length <= 16) return label;
+            
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= 16) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // Standard Tooltip Callback for Multiline Labels
+        const tooltipPlugin = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // Common Chart Defaults for "Dark/Neon" Theme
+        Chart.defaults.color = '#94a3b8'; // slate-400
+        Chart.defaults.font.family = 'Inter';
+        Chart.defaults.scale.grid.color = '#334155'; // slate-700
+        Chart.defaults.scale.grid.borderColor = '#475569'; // slate-600
+
+        // ---------------------------------------------------------
+        // CHART 1: PLASMA COMPOSITION (Donut)
+        // ---------------------------------------------------------
+        const ctxPlasma = document.getElementById('plasmaChart').getContext('2d');
+        
+        // Data: Solar wind is plasma (quasi-neutral). 
+        // Conceptually ~50% negative charge carriers (electrons), ~50% positive (protons/ions).
+        // We will visualize this balance.
+        const plasmaLabels = ['Electrones (e-)', 'Protones (p+)'];
+        const processedPlasmaLabels = plasmaLabels.map(processLabel);
+
+        new Chart(ctxPlasma, {
+            type: 'doughnut',
+            data: {
+                labels: processedPlasmaLabels,
+                datasets: [{
+                    data: [50, 50],
+                    backgroundColor: [
+                        '#38BDF8', // Light Blue for Electrons
+                        '#F87171'  // Red for Protons
+                    ],
+                    borderColor: '#1E293B', // Match card bg
+                    borderWidth: 2,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20 }
+                    },
+                    tooltip: tooltipPlugin,
+                    title: {
+                        display: true,
+                        text: 'Balance de Carga',
+                        color: '#F8FAFC',
+                        font: { size: 16 }
+                    }
+                }
+            }
+        });
+
+        // ---------------------------------------------------------
+        // CHART 2: ALTITUDE & COLORS (Floating Bar)
+        // ---------------------------------------------------------
+        // Using Bar Chart with [min, max] data structure to show ranges.
+        // Data Source:
+        // Verde: Oxígeno, 100-300 km
+        // Rojo: Oxígeno, >300 km (Let's map 300-600)
+        // Azul/Violeta: Nitrógeno, <100 km (0-100)
+        // Rosado: Mezcla, 100-300 km
+        
+        const ctxAltitude = document.getElementById('altitudeChart').getContext('2d');
+
+        // We use indexAxis: 'y' for horizontal bars.
+        // We map datasets to specific colors.
+        
+        new Chart(ctxAltitude, {
+            type: 'bar',
+            data: {
+                labels: ['Nitrógeno', 'Mezcla (N2+O2)', 'Oxígeno (Común)', 'Oxígeno (Alto)'].map(processLabel),
+                datasets: [
+                    {
+                        label: 'Rango de Altitud (km)',
+                        data: [
+                            [0, 100],    // Nitrógeno (Blue/Violet)
+                            [100, 300],  // Mezcla (Pink)
+                            [100, 300],  // Oxígeno (Green)
+                            [300, 600]   // Oxígeno (Red)
+                        ],
+                        backgroundColor: [
+                            'rgba(167, 139, 250, 0.8)', // Violet
+                            'rgba(244, 114, 182, 0.8)', // Pink
+                            'rgba(74, 222, 128, 0.8)',  // Green
+                            'rgba(248, 113, 113, 0.8)'  // Red
+                        ],
+                        borderColor: [
+                            '#A78BFA',
+                            '#F472B6',
+                            '#4ADE80',
+                            '#F87171'
+                        ],
+                        borderWidth: 1,
+                        barPercentage: 0.6
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y', // Horizontal bars
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Altitud (Kilómetros)',
+                            color: '#cbd5e1'
+                        },
+                        min: 0,
+                        max: 700,
+                        grid: { color: '#334155' }
+                    },
+                    y: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        ...tooltipPlugin.callbacks,
+                        callbacks: {
+                            label: function(context) {
+                                const raw = context.raw;
+                                return `Altitud: ${raw[0]}km - ${raw[1]}km`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
